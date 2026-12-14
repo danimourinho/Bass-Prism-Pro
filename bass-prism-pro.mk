@@ -864,7 +864,7 @@ protected:
     const char* getDescription() const override { return "Three-band parallel distortion for bass."; }
     const char* getMaker() const override { return DISTRHO_PLUGIN_BRAND; }
     const char* getLicense() const override { return "MIT"; }
-    uint32_t getVersion() const override { return d_version(1, 0, 5); } // = lv2:minorVersion 2, microVersion 5 (minorVersion = DPF minor + 2)
+    uint32_t getVersion() const override { return d_version(1, 0, 6); } // = lv2:minorVersion 2, microVersion 6 (minorVersion = DPF minor + 2)
     int64_t getUniqueId() const override { return d_cconst('B', 'P', 'r', 'P'); }
 
     void initParameter(uint32_t index, Parameter& p) override
@@ -1091,7 +1091,7 @@ define BASS_PRISM_PRO_FILE5
     doap:maintainer [ foaf:name "HLG Audio Labs" ] ;
     rdfs:comment "Three-band parallel distortion for bass." ;
     lv2:minorVersion 2 ;
-    lv2:microVersion 5 ;
+    lv2:microVersion 6 ;
     lv2:optionalFeature lv2:hardRTCapable ;
     lv2:requiredFeature <http://lv2plug.in/ns/ext/options#options> ,
         <http://lv2plug.in/ns/ext/urid#map> ,
