@@ -1,13 +1,13 @@
 # Bass Prism Pro
 
 **Three-band parallel bass distortion with an input stage, noise gate, 6-band EQ and cabinet IR loader, for MOD devices** (LV2 plugin)
-by HLG Audio Labs · free and open source (MIT licence) · mono in, mono out · version 2.6
+by HLG Audio Labs · free and open source (MIT licence) · mono in, mono out · version 2.7
 
 <p align="center"><img src="docs/bass-prism-pro-face.jpg" alt="Bass Prism Pro pedal face" width="720"></p>
 
 Bass Prism Pro is the big brother of the free [Bass Prism](https://github.com/danimourinho/bass-prism). It has the same three-band distortion engine, plus the tools you would normally add as extra pedals around it: an input gain, a noise gate and a 6-band EQ, all in one pedal with its own hand-painted face.
 
-The distortion sound is the same as Bass Prism. With Input at 0 dB, the gate off, the EQ off and the same cabinet settings, Bass Prism Pro sounds exactly like Bass Prism, sample for sample.
+The distortion sound is the same as Bass Prism. With Input at 0 dB, the gate off, the EQ off, Output at 0 dB (the same as 70 % on Bass Prism) and the same cabinet settings, Bass Prism Pro sounds exactly like Bass Prism, sample for sample.
 
 ## Bass Prism vs Bass Prism Pro
 
@@ -20,8 +20,9 @@ The distortion sound is the same as Bass Prism. With Input at 0 dB, the gate off
 | Cabinet IR loader with LOW THRU CAB | ✓ | ✓ |
 | Browse and download cabinet IRs from TONE3000 (with MOD OS 1.14 or newer) | ✓ | ✓ |
 | Soft output ceiling | ✓ | ✓ |
-| **Input gain** (-12 to +12 dB) | | ✓ |
-| **Noise gate** with threshold knob | | ✓ |
+| **Input gain** (-48 to +12 dB) | | ✓ |
+| **Noise gate** with threshold knob (-96 to 0 dB) | | ✓ |
+| **Output in dB** (-48 to +12 dB, up to 12 dB of boost) | | ✓ |
 | **6-band EQ** with sliders and EQ ON switch | | ✓ |
 | **Hand-painted pedal face** with lit buttons and moving sliders | | ✓ |
 
@@ -54,9 +55,9 @@ The pedal face (left to right, top to bottom) and the MOD settings screen show t
 | Control | Range | Default | What it does |
 |---|---|---|---|
 | **Feed** | DI / PRE-DRIVEN | DI | The small slide switch under INPUT. DI is for a clean bass, PRE-DRIVEN for a signal that is already distorted. |
-| **Input** (Pro) | -12 to +12 dB | 0 | Level going into the whole pedal. |
+| **Input** (Pro) | -48 to +12 dB | 0 | Level going into the whole pedal. |
 | **Gate** ON (Pro) | on / off | off | Turns the noise gate on. |
-| **Gate** knob (Pro) | -80 to -20 dB | -60 | Gate threshold: below this input level the sound is faded out. |
+| **Gate** knob (Pro) | -96 to 0 dB | -60 | Gate threshold: below this input level the sound is faded out. |
 | **Low Mute / Comp / Level** | on/off, 0–100 %, -48 to 0 dB | off, 50, -12 | The clean low band: mute, amount of compression, volume. |
 | **Mid Mute / Drive / Level** | on/off, 0–100 %, -48 to 0 dB | off, 50, -12 | The mid band: mute, how hard it is distorted, volume. |
 | **High Mute / Drive / Level** | on/off, 0–100 %, -48 to 0 dB | off, 50, -12 | The high band: mute, how hard it is distorted, volume. |
@@ -67,14 +68,14 @@ The pedal face (left to right, top to bottom) and the MOD settings screen show t
 | **Cab ON** | on / off | on | Turns the cabinet IR on or off (yellow light). Does nothing until an IR is loaded. |
 | **Low thru Cab** | on / off | off | Off: only Mid and High go through the cabinet. On: all three bands do (blue light). |
 | **Cab IR Select** | a .wav file | none | The speaker cabinet impulse response. The loaded name is shown under the button. |
-| **Output** | 0–100 % | 70 | Master volume. 70 % is neutral. |
+| **Output** | -48 to +12 dB | 0 | Master volume. 0 dB is neutral (the same as 70 % on Bass Prism). |
 | **ON / OFF** | footswitch | on | Bypass: passes your dry signal straight through. |
 
 ## The Pro extras
 
 ### Input
 
-Sets the level going into the pedal, from -12 to +12 dB, before everything else.
+Sets the level going into the pedal, from -48 to +12 dB, before everything else. Turn it down to tame a very hot signal, for example from an active bass or a boost pedal.
 
 The Mid and High bands are distortion, so they are already pushed as far as they go: more input makes them sustain a little longer but hardly louder. The Low band is clean, so it follows the Input knob directly. Turning Input up therefore mostly makes the low end bigger. Use **Output** to make the whole sound louder, and **Mid/High Drive** for more grit.
 
@@ -85,6 +86,7 @@ Press the button under the GATE knob to turn the gate on, then turn the knob unt
 - It listens to your clean input, so the decision is based on your playing, not on the distortion noise.
 - It opens in about 1 ms, stays open 50 ms after you stop, then fades out smoothly. It closes 6 dB below where it opens, so it does not chatter on fading notes.
 - It acts on the whole sound, after the EQ and before Output.
+- The threshold goes from -96 dB (closes only on near silence) to 0 dB (cuts almost everything).
 - With the gate off, it does not touch the sound at all.
 
 ### 6-band EQ
@@ -98,6 +100,10 @@ Shape the final tone after the bands are mixed (and after the cabinet).
 ### Hand-painted face
 
 A worn, rusty metal pedal with real-looking knobs, EQ sliders whose caps and shadows move, lit glass buttons for EQ, CAB and LOW THRU, glowing band mute buttons, and a footswitch and CAB IR SELECT button that look pressed while you hold them.
+
+### Output
+
+The master volume, from -48 to +12 dB. 0 dB leaves the level as it is. The soft ceiling still keeps the loudest peaks smooth when you push it.
 
 ## The CAB section and TONE3000
 
@@ -133,6 +139,10 @@ TONE3000 browsing needs MOD OS 1.14 or newer. Everything else works on older ver
 ## Building from source
 
 The easiest way is the Cloud Builder recipe above. The recipe `bass-prism-pro.mk` contains the complete source: the C++ plugin code (built with [DPF](https://github.com/DISTRHO/DPF), commit `61d38eb638449647fb8395a35c5b8dab7e981ba7`), the LV2 description files and the pedal face. To build it yourself, copy the three source blocks from the recipe (`DistrhoPluginInfo.h`, `Makefile` and `BassPrismPlugin.cpp`) into `examples/bass-prism-pro/` inside DPF and run `make NOOPT=true lv2_dsp` there.
+
+## Changes
+
+- **2.7:** Wider ranges: Input -48 to +12 dB, Gate threshold -96 to 0 dB, and Output is now in dB (-48 to +12 dB, was 0–100 %). The default sound is unchanged. Pedalboards saved with 2.6 or older start with Output at 0 dB.
 
 ## Feedback
 
