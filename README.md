@@ -1,7 +1,7 @@
 # Bass Prism Pro
 
 **Three-band parallel bass distortion with an input stage, noise gate, 6-band EQ and cabinet IR loader, for MOD devices** (LV2 plugin)
-by HLG Audio Labs · free and open source (MIT licence) · mono in, mono out · version 2.7
+by HLG Audio Labs · free and open source (MIT licence) · mono in, mono out · version 2.8
 
 <p align="center"><img src="docs/bass-prism-pro-face.jpg" alt="Bass Prism Pro pedal face" width="720"></p>
 
@@ -25,6 +25,7 @@ The distortion sound is the same as Bass Prism. With Input at 0 dB, the gate off
 | **Output in dB** (-48 to +12 dB, up to 12 dB of boost) | | ✓ |
 | **6-band EQ** with sliders and EQ ON switch | | ✓ |
 | **Hand-painted pedal face** with lit buttons and moving sliders | | ✓ |
+| **Analyser screen** (VIEW): band shapes, EQ curve and live spectrum, with draggable dots | | ✓ |
 
 ## Installation
 
@@ -101,6 +102,20 @@ Shape the final tone after the bands are mixed (and after the cabinet).
 
 A worn, rusty metal pedal with real-looking knobs, EQ sliders whose caps and shadows move, lit glass buttons for EQ, CAB and LOW THRU, glowing band mute buttons, and a footswitch and CAB IR SELECT button that look pressed while you hold them.
 
+### Analyser screen (VIEW)
+
+![The analyser screen](docs/bass-prism-pro-screen.jpg)
+
+Press **VIEW** (bottom right) and a screen slides down from under the pedal. Press it again and it slides back up. View is also in the settings screen, so you can put it on a footswitch.
+
+- **Coloured curves:** the Low (red), Mid (amber) and High (blue) bands. They follow the split and level knobs. A muted band is drawn dotted.
+- **White line:** the EQ curve (scale on the right, +12 to -12 dB, with a clear 0 line).
+- **Grey area:** a live spectrum of what comes out of the plugin.
+- **L / M / H dots:** drag them. L sits on the Low/Mid split and H on the Mid/High split: sideways moves the split, up and down moves that band's level. M moves the Mid level, and sideways slides both splits together. The knobs on the pedal turn with you.
+- **EQ dots:** drag them up and down (EQ on) and the EQ sliders follow.
+
+The screen is drawn in your browser. The plugin only measures the spectrum while the screen is open, so it costs nothing when closed, and the sound is exactly the same either way. The screen shows in the MOD web interface, not on the unit's own display.
+
 ### Output
 
 The master volume, from -48 to +12 dB. 0 dB leaves the level as it is. The soft ceiling still keeps the loudest peaks smooth when you push it.
@@ -142,6 +157,7 @@ The easiest way is the Cloud Builder recipe above. The recipe `bass-prism-pro.mk
 
 ## Changes
 
+- **2.8:** New analyser screen: a VIEW button (also in settings, can go on a footswitch) slides down a screen with the three bands, the EQ curve and a live output spectrum. Drag the L / M / H dots to set the splits and levels, and the EQ dots to set the EQ. The sound is unchanged.
 - **2.7:** Wider ranges: Input -48 to +12 dB, Gate threshold -96 to 0 dB, and Output is now in dB (-48 to +12 dB, was 0–100 %). The default sound is unchanged. Pedalboards saved with 2.6 or older start with Output at 0 dB.
 
 ## Feedback
